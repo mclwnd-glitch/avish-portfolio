@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0B0B0B;
+  --color-bg-secondary: #141414;
+  --color-surface: #1B1B1B;
+  --color-text: #F5F5F5;
+  --color-text-muted: #999999;
+  --color-accent: #FF632B;
+  --color-border: #292929;
+  --nav-height: 76px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: clip;
+    min-height: 100vh;
+    font-feature-settings: 'ss01' on, 'cv01' on;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: #FF632B;
+    color: #0B0B0B;
+  }
+}
+
+/* Subtle editorial film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Font utility helpers */
+.font-editorial-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', cursive;
+}
+
+/* Editorial underline link hover */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Always-visible muted underline that sweeps orange */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.link-editorial::before,
+.link-editorial::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+}
+
+.link-editorial::before {
+  background-color: #292929;
+}
+
+.link-editorial::after {
+  background-color: #FF632B;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-editorial:hover::after,
+.link-editorial:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Custom desktop cursor */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role='button'] {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+/* Designer Mode Blueprint Aesthetics */
+.designer-mode-active [data-dm-box] {
+  position: relative;
+  outline: 1px dashed rgba(255, 99, 43, 0.38);
+  outline-offset: -1px;
+}
+
+.designer-mode-active [data-dm-section] {
+  position: relative;
+}
+
+.designer-mode-active [data-dm-section]::before {
+  content: attr(data-dm-section);
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  z-index: 42;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FF632B;
+  background-color: rgba(11, 11, 11, 0.92);
+  border: 1px solid rgba(255, 99, 43, 0.45);
+  padding: 4px 7px;
+  pointer-events: none;
+}
+
+/* Subtle blueprint alignment grid inside Designer Mode */
+.dm-baseline-grid {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 99, 43, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: 100% 32px;
+}
+
+/* Wireframe utility hatching inside Designer Mode mockups */
+.wireframe-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.025),
+    rgba(255, 255, 255, 0.025) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+
+/* Clip mask reveal initial state helpers */
+.clip-hidden {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292929;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF632B;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero subtle scroll indicator line animation */
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Subtle float animation for hero mockups */
+@keyframes subtleFloatA {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes subtleFloatB {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+.float-a {
+  animation: subtleFloatA 6.5s ease-in-out infinite;
+}
+
+.float-b {
+  animation: subtleFloatB 7.8s ease-in-out infinite;
+}
+
+/* Marquee / subtle ticker if used */
+@keyframes slowPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.animate-slow-pulse {
+  animation: slowPulse 2.8s ease-in-out infinite;
+}

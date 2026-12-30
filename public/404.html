@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting — Avish Jain Portfolio</title>
+    <script type="text/javascript">
+      // Single Page App redirect for GitHub Pages (handles /avish-portfolio/<route> refreshes)
+      var pathSegmentsToKeep = window.location.pathname.startsWith('/avish-portfolio/') ? 1 : 0;
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname
+            .slice(1)
+            .split('/')
+            .slice(pathSegmentsToKeep)
+            .join('/')
+            .replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+      );
+    </script>
+  </head>
+  <body style="background:#0B0B0B;color:#F5F5F5;font-family:system-ui,sans-serif;padding:2rem;">
+    Redirecting to Avish Jain's portfolio...
+  </body>
+</html>

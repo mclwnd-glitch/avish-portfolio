@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#0B0B0B"/>
+  <rect x="2" y="2" width="60" height="60" stroke="#292929" stroke-width="1"/>
+  <text x="8" y="45" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-weight="700" font-size="31" letter-spacing="-1.5" fill="#F5F5F5">AJ</text>
+  <circle cx="51" cy="41.5" r="4" fill="#FF632B"/>
+</svg>

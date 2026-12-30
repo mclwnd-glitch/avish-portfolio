@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avish Jain — UI/UX Designer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Avish Jain, a UI/UX design student at Symbiosis Institute of Design, Nagpur. Crafting calm, human, and thoughtfully engineered digital experiences."
+    />
+    <meta name="author" content="Avish Jain" />
+    <meta name="theme-color" content="#0B0B0B" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Avish Jain — UI/UX Designer" />
+    <meta
+      property="og:description"
+      content="Editorial UI/UX design portfolio featuring Moodify, MessConnect, QueueLess, and interactive Designer Mode."
+    />
+    <meta property="og:image" content="%BASE_URL%images/profile/avish-portrait.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Avish Jain — UI/UX Designer" />
+    <meta
+      name="twitter:description"
+      content="UI/UX designer focused on human-centered mobile, web, and spatial interfaces. Based in Nagpur, India."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Fonts: Space Grotesk, Inter, IBM Plex Mono, Instrument Serif (italic accent), Caveat (Designer Mode notes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GitHub Pages SPA redirect decoder (handles direct refreshes on subroutes) -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body class="bg-[#0B0B0B] text-[#F5F5F5] antialiased selection:bg-[#FF632B] selection:text-[#0B0B0B]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
